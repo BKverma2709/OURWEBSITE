@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RB Verma's | Luxury & Lifestyle Shopping</title>
+  <!-- Browser Tab Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230d1422' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='38' fill='%23f3df9b'%3ERB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #161f33;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa8220;
+      --silver: #cbd5e1;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    body.lock-scroll {
+      overflow: hidden;
+    }
+
+    /* =========================================
+       COMPACT & LUXURY 15-SECOND LOGO ANIMATION
+       ========================================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #152036 0%, #080c15 65%, #04060b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.77, 0, 0.175, 1), visibility 1s;
+    }
+
+    #splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
+      filter: blur(20px);
+      animation: ambientBreath 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .splash-aura {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+      perspective: 900px;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ring-1 {
+      inset: 0;
+      border: 1.5px solid rgba(212, 175, 55, 0.25);
+      border-top-color: var(--gold-light);
+      border-bottom-color: var(--gold);
+      animation: spinClockwise 12s linear infinite;
+    }
+
+    .ring-1::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px var(--gold-light), 0 0 18px var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .ring-2 {
+      inset: 11px;
+      border: 1px dashed rgba(203, 213, 225, 0.35);
+      border-left-color: var(--silver);
+      border-right-color: var(--gold-light);
+      animation: spinCounter 9s linear infinite;
+    }
+
+    .ring-3 {
+      inset: -11px;
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      animation: haloExpand 4s ease-in-out infinite;
+    }
+
+    .splash-logo-wrap {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85), 0 0 28px rgba(212, 175, 55, 0.35);
+      animation: medallionReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 medallionFloat 4.2s ease-in-out 2.2s infinite;
+      position: relative;
+      background: #0b111c;
+      z-index: 2;
+    }
+
+    .splash-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .splash-logo-wrap::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -85%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 248, 220, 0.38) 50%,
+        transparent 100%
+      );
+      transform: rotate(28deg);
+      animation: shimmerSweep 3.6s ease-in-out 1.2s infinite;
+      pointer-events: none;
+    }
+
+    .splash-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      background: linear-gradient(135deg, #f7e9b7 0%, #d4af37 50%, #9e7322 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: titleSettle 2s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+    }
+
+    .splash-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0.55rem 0;
+      opacity: 0;
+      animation: fadeInSimple 1.2s ease 1.6s forwards;
+    }
+
+    .splash-divider span.line {
+      display: block;
+      height: 1px;
+      width: 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: lineGrow 1.6s ease 1.7s forwards;
+    }
+
+    .splash-divider span.diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .splash-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      padding-left: 0.3em;
+      text-transform: uppercase;
+      color: var(--silver);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUpText 1.4s ease 1.9s forwards;
+    }
+
+    .progress-container {
+      width: min(280px, 80vw);
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeUpText 1s ease 2.2s forwards;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+      box-shadow: 0 0 10px var(--gold);
+      animation: fillProgress 15s linear forwards;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+      letter-spacing: 0.1em;
+    }
+
+    .skip-btn {
+      position: absolute;
+      bottom: 22px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .skip-btn:hover {
+      background: var(--gold);
+      color: #090d16;
+    }
+
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounter {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes ambientBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    @keyframes haloExpand {
+      0%, 100% { transform: scale(0.98); opacity: 0.35; }
+      50% { transform: scale(1.04); opacity: 0.8; }
+    }
+
+    @keyframes medallionReveal {
+      0% { opacity: 0; transform: scale(0.55) rotateY(-35deg); }
+      100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+    }
+
+    @keyframes medallionFloat {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85), 0 0 26px rgba(212, 175, 55, 0.35);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.025);
+        box-shadow: 0 22px 45px rgba(0, 0, 0, 0.9), 0 0 42px rgba(212, 175, 55, 0.6);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -85%; }
+      50%, 100% { left: 145%; }
+    }
+
+    @keyframes titleSettle {
+      to {
+        opacity: 1;
+        letter-spacing: 0.22em;
+        padding-left: 0.22em;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes lineGrow {
+      to { width: 85px; }
+    }
+
+    @keyframes fadeInSimple {
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUpText {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fillProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* =========================================
+       MAIN SHOPPING WEBSITE STYLES
+       ========================================= */
+    #main-site {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #main-site.visible {
+      opacity: 1;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #111827, #1e293b, #111827);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 5.2rem;
+      gap: 1rem;
+    }
+
+    /* Top-Left Circular Brand Logo & Title */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.35), inset 0 0 10px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0b111c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .brand:hover .nav-logo-circle {
+      transform: scale(1.06);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.65);
+    }
+
+    .nav-logo-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      color: var(--silver);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .search-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      width: 200px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .cart-trigger {
+      position: relative;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090d16;
+      border: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s;
+    }
+
+    .cart-trigger:hover {
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: #090d16;
+      color: var(--gold-light);
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4rem 0;
+      background: radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.14), transparent 55%),
+                  linear-gradient(180deg, #0b111e 0%, #090d16 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090d16;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hero-showcase {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.1rem;
+      text-align: center;
+      width: 100%;
+      max-width: 305px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-svg-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+      background: #0b111c;
+    }
+
+    .hero-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      margin-bottom: 0;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .trust-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Shop Section */
+    .shop-section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.1rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Category Filter Pills */
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cat-btn {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--gold);
+      color: #090d16;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .product-img-box {
+      position: relative;
+      height: 230px;
+      background: #0f1626;
+      overflow: hidden;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-box img {
+      transform: scale(1.06);
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .product-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .product-rating {
+      color: #fbbf24;
+      font-size: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-current {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .price-old {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090d16;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .add-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Cart Drawer */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 200;
+      display: none;
+    }
+
+    .cart-overlay.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(400px, 100vw);
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.35s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+    }
+
+    .close-cart {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 0.85rem;
+      background: var(--bg-card);
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-item-info span {
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-dark);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090d16;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--gold);
+      color: #090d16;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 300;
+      transition: transform 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background: #060910;
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0b111c;
+    }
+
+    .footer-logo-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      list-style: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero p {
+        margin-inline: auto;
+      }
+      .hero-btns {
+        justify-content: center;
+      }
+      .nav-links, .search-box {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="lock-scroll">
+
+  <!-- =================================================
+       15-SECOND COMPACT BRAND LOGO OPENING ANIMATION
+       ================================================= -->
+  <div id="splash-screen">
+    <div class="ambient-glow"></div>
+
+    <div class="splash-aura">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="splash-logo-wrap">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="RB Verma Brand Medallion">
+          <defs>
+            <linearGradient id="splashGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9e7322" />
+              <stop offset="30%" stop-color="#f5e3a3" />
+              <stop offset="55%" stop-color="#c89a38" />
+              <stop offset="80%" stop-color="#f7e7ae" />
+              <stop offset="100%" stop-color="#8c6218" />
+            </linearGradient>
+            <linearGradient id="splashSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8590a2" />
+              <stop offset="45%" stop-color="#f1f5f9" />
+              <stop offset="100%" stop-color="#94a3b8" />
+            </linearGradient>
+            <radialGradient id="splashMarble" cx="40%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#1c2942" />
+              <stop offset="55%" stop-color="#0e1524" />
+              <stop offset="100%" stop-color="#070b14" />
+            </radialGradient>
+          </defs>
+
+          <!-- Marble Circle Background -->
+          <circle cx="100" cy="100" r="99" fill="url(#splashMarble)" />
+          <path d="M 14,152 Q 78,108 182,42" stroke="url(#splashGold)" stroke-width="1.3" opacity="0.5" fill="none" />
+          <path d="M 38,184 Q 112,135 190,82" stroke="url(#splashSilver)" stroke-width="0.9" opacity="0.35" fill="none" />
+          <circle cx="48" cy="52" r="1.4" fill="#f3df9b" opacity="0.8" />
+          <circle cx="152" cy="146" r="1.6" fill="#f3df9b" opacity="0.8" />
+          <circle cx="156" cy="58" r="1.1" fill="#f3df9b" opacity="0.7" />
+
+          <!-- Concentric Gold & Silver Rings -->
+          <circle cx="100" cy="100" r="91" fill="none" stroke="url(#splashGold)" stroke-width="2.6" />
+          <circle cx="100" cy="100" r="84" fill="none" stroke="url(#splashSilver)" stroke-width="2.4" />
+          <circle cx="100" cy="100" r="77" fill="none" stroke="url(#splashGold)" stroke-width="1.4" />
+
+          <!-- Cardinal Ornaments -->
+          <circle cx="100" cy="11" r="2" fill="url(#splashGold)" />
+          <circle cx="100" cy="189" r="2" fill="url(#splashGold)" />
+          <circle cx="11" cy="100" r="2" fill="url(#splashGold)" />
+          <circle cx="189" cy="100" r="2" fill="url(#splashGold)" />
+
+          <!-- Bold Intertwined R V B Monogram -->
+          <g stroke-linecap="square" stroke-linejoin="miter" fill="none">
+            <!-- Silver/Gold Upper Stem -->
+            <path d="M 86,126 L 86,52 L 111,52 C 127,52 136,62 136,75 C 136,86 128,94 114,97"
+                  stroke="url(#splashSilver)" stroke-width="8.5" />
+            <path d="M 86,126 L 86,52 L 111,52 C 127,52 136,62 136,75 C 136,86 128,94 114,97"
+                  stroke="url(#splashGold)" stroke-width="3.5" />
+
+            <!-- Right Letter B -->
+            <path d="M 108,78 L 136,78 C 150,78 158,86 158,96 C 158,104 152,110 144,112 C 154,114 161,121 161,131 C 161,142 151,149 136,149 L 106,149"
+                  stroke="#0b111c" stroke-width="12.5" />
+            <path d="M 108,78 L 136,78 C 150,78 158,86 158,96 C 158,104 152,110 144,112 C 154,114 161,121 161,131 C 161,142 151,149 136,149 L 106,149"
+                  stroke="url(#splashGold)" stroke-width="8.5" />
+            <path d="M 108,78 L 136,78 C 150,78 158,86 158,96 C 158,104 152,110 144,112 C 154,114 161,121 161,131 C 161,142 151,149 136,149 L 106,149"
+                  stroke="#0b111c" stroke-width="2" />
+
+            <!-- Left Letter R -->
+            <path d="M 50,149 L 50,73 L 76,73 C 90,73 99,81 99,92 C 99,103 90,111 76,111 L 50,111"
+                  stroke="#0b111c" stroke-width="12.5" />
+            <path d="M 50,149 L 50,73 L 76,73 C 90,73 99,81 99,92 C 99,103 90,111 76,111 L 50,111"
+                  stroke="url(#splashGold)" stroke-width="8.5" />
+            <path d="M 50,149 L 50,73 L 76,73 C 90,73 99,81 99,92 C 99,103 90,111 76,111 L 50,111"
+                  stroke="#0b111c" stroke-width="1.8" />
+
+            <!-- Central Diagonal V Interlock -->
+            <path d="M 76,111 L 100,157 L 128,96"
+                  stroke="#0b111c" stroke-width="13" />
+            <path d="M 76,111 L 100,157 L 128,96"
+                  stroke="url(#splashGold)" stroke-width="8.5" />
+            <path d="M 76,111 L 100,157 L 128,96"
+                  stroke="#0b111c" stroke-width="1.8" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="splash-title">RB VERMA'S</h1>
+
+    <div class="splash-divider">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+
+    <p class="splash-subtitle">Royal Luxury Shopping</p>
+
+    <div class="progress-container">
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="progress-meta">
+        <span>PREPARING STORE...</span>
+        <span id="countdown-text">15s</span>
+      </div>
+    </div>
+
+    <button class="skip-btn" onclick="openHomePage()">Skip Intro &rarr;</button>
+  </div>
+
+  <!-- =================================================
+       MAIN SHOPPING WEBSITE (OPENS AFTER 15 SECONDS)
+       ================================================= -->
+  <div id="main-site">
+    <div class="top-bar">
+      ✨ Grand Launch Offer at <strong>RB Verma's</strong> — Use Code <strong>RB10</strong> for Extra 10% Off + Free Express Shipping!
+    </div>
+
+    <!-- Navigation Bar (Top-Left Circular Brand Logo) -->
+    <header>
+      <div class="container navbar">
+        <a href="#" class="brand">
+          <div class="nav-logo-circle" title="RB Verma's Brand Logo">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="RB Verma's Circular Logo">
+              <defs>
+                <linearGradient id="navGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a87c28" />
+                  <stop offset="30%" stop-color="#f7e6a8" />
+                  <stop offset="55%" stop-color="#d4af37" />
+                  <stop offset="80%" stop-color="#f7e6a8" />
+                  <stop offset="100%" stop-color="#966c1d" />
+                </linearGradient>
+                <linearGradient id="navSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="50%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+                <radialGradient id="navMarble" cx="38%" cy="32%" r="72%">
+                  <stop offset="0%" stop-color="#1e2d4a" />
+                  <stop offset="60%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#070b14" />
+                </radialGradient>
+              </defs>
+
+              <!-- Dark Marble Background -->
+              <circle cx="100" cy="100" r="100" fill="url(#navMarble)" />
+              <path d="M 12,150 Q 80,106 186,40" stroke="url(#navGold)" stroke-width="1.8" opacity="0.55" fill="none" />
+              <circle cx="46" cy="50" r="2" fill="#f3df9b" opacity="0.85" />
+              <circle cx="154" cy="148" r="2" fill="#f3df9b" opacity="0.85" />
+
+              <!-- Crisp Gold & Silver Circular Rings -->
+              <circle cx="100" cy="100" r="90" fill="none" stroke="url(#navGold)" stroke-width="3.5" />
+              <circle cx="100" cy="100" r="82" fill="none" stroke="url(#navSilver)" stroke-width="3" />
+              <circle cx="100" cy="100" r="74" fill="none" stroke="url(#navGold)" stroke-width="1.8" />
+
+              <!-- Bold RVB Crest Monogram -->
+              <g stroke-linecap="square" stroke-linejoin="miter" fill="none">
+                <path d="M 86,126 L 86,52 L 111,52 C 127,52 136,62 136,75 C 136,86 128,94 114,97"
+                      stroke="url(#navSilver)" stroke-width="9.5" />
+                <path d="M 86,126 L 86,52 L 111,52 C 127,52 136,62 136,75 C 136,86 128,94 114,97"
+                      stroke="url(#navGold)" stroke-width="4" />
+
+                <path d="M 108,78 L 136,78 C 150,78 158,86 158,96 C 158,104 152,110 144,112 C 154,114 161,121 161,131 C 161,142 151,149 136,149 L 106,149"
+                      stroke="#090d16" stroke-width="13.5" />
+                <path d="M 108,78 L 136,78 C 150,78 158,86 158,96 C 158,104 152,110 144,112 C 154,114 161,121 161,131 C 161,142 151,149 136,149 L 106,149"
+                      stroke="url(#navGold)" stroke-width="9.5" />
+
+                <path d="M 50,149 L 50,73 L 76,73 C 90,73 99,81 99,92 C 99,103 90,111 76,111 L 50,111"
+                      stroke="#090d16" stroke-width="13.5" />
+                <path d="M 50,149 L 50,73 L 76,73 C 90,73 99,81 99,92 C 99,103 90,111 76,111 L 50,111"
+                      stroke="url(#navGold)" stroke-width="9.5" />
+
+                <path d="M 76,111 L 100,157 L 128,96"
+                      stroke="#090d16" stroke-width="14" />
+                <path d="M 76,111 L 100,157 L 128,96"
+                      stroke="url(#navGold)" stroke-width="9.5" />
+              </g>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">RB VERMA'S</span>
+            <span class="brand-sub">Luxury Shopping</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop Collection</a></li>
+          <li><a href="#featured">Best Sellers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <input type="text" id="search-input" class="search-box" placeholder="Search products..." oninput="filterProducts()" />
+          <button class="cart-trigger" onclick="toggleCart()">
+            🛍️ Cart <span class="cart-badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tag">Official Online Store</span>
+          <h1>Welcome to <span>RB Verma's</span> Luxury Shopping</h1>
+          <p>Discover handpicked premium watches, designer fashion, royal accessories, and signature lifestyle essentials crafted for timeless elegance.</p>
+          <div class="hero-btns">
+            <a href="#shop" class="btn-gold">Explore Collection</a>
+            <a href="#featured" class="btn-outline">Trending Deals</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="hero-card">
+            <div class="hero-svg-box">
+              <!-- Full 4:3 RB Verma Crest Card -->
+              <svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" aria-label="RB Verma's Signature Crest">
+                <defs>
+                  <linearGradient id="heroGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#9e7322" />
+                    <stop offset="25%" stop-color="#f3df9b" />
+                    <stop offset="50%" stop-color="#c89a38" />
+                    <stop offset="75%" stop-color="#f7e7ae" />
+                    <stop offset="100%" stop-color="#8c6218" />
+                  </linearGradient>
+                  <linearGradient id="heroTextGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f4e2a6" />
+                    <stop offset="48%" stop-color="#cfa242" />
+                    <stop offset="100%" stop-color="#966c1d" />
+                  </linearGradient>
+                  <linearGradient id="heroSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c8594" />
+                    <stop offset="35%" stop-color="#e2e8f0" />
+                    <stop offset="65%" stop-color="#94a3b8" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                  </linearGradient>
+                  <radialGradient id="heroBg" cx="50%" cy="40%" r="65%">
+                    <stop offset="0%" stop-color="#19253d" />
+                    <stop offset="65%" stop-color="#0d1422" />
+                    <stop offset="100%" stop-color="#070a12" />
+                  </radialGradient>
+                </defs>
+
+                <rect width="1200" height="900" fill="url(#heroBg)" />
+                <path d="M -40,735 Q 230,555 445,418 T 925,158 L 1240,-15" stroke="url(#heroGold)" stroke-width="2.5" opacity="0.6" fill="none" />
+                <path d="M 210,915 Q 450,730 705,550 T 1235,255" stroke="url(#heroGold)" stroke-width="1.8" opacity="0.5" fill="none" />
+
+                <!-- Geometric Framing -->
+                <g fill="none" stroke="url(#heroGold)" stroke-width="1.4" opacity="0.45">
+                  <circle cx="1200" cy="0" r="220" /><circle cx="1200" cy="0" r="260" /><circle cx="1200" cy="0" r="300" />
+                  <circle cx="0" cy="900" r="220" /><circle cx="0" cy="900" r="260" /><circle cx="0" cy="900" r="300" />
+                  <circle cx="600" cy="445" r="345" />
+                  <polygon points="600,45 995,445 600,845 205,445" />
+                </g>
+
+                <!-- Central Crest -->
+                <circle cx="600" cy="315" r="138" fill="#0d1422" />
+                <circle cx="600" cy="315" r="138" fill="none" stroke="url(#heroGold)" stroke-width="3.5" />
+                <circle cx="600" cy="315" r="124" fill="none" stroke="url(#heroSilver)" stroke-width="3.5" />
+                <circle cx="600" cy="315" r="115" fill="none" stroke="url(#heroGold)" stroke-width="2" />
+
+                <!-- Monogram -->
+                <g stroke-linecap="square" stroke-linejoin="miter" fill="none">
+                  <path d="M 578,358 L 578,244 L 614,244 C 638,244 652,258 652,277 C 652,294 640,306 620,309" stroke="url(#heroSilver)" stroke-width="11" />
+                  <path d="M 612,282 L 656,282 C 677,282 689,293 689,308 C 689,320 680,328 668,331 C 683,334 693,344 693,358 C 693,375 679,386 656,386 L 610,386" stroke="#0d1422" stroke-width="16" />
+                  <path d="M 612,282 L 656,282 C 677,282 689,293 689,308 C 689,320 680,328 668,331 C 683,334 693,344 693,358 C 693,375 679,386 656,386 L 610,386" stroke="url(#heroGold)" stroke-width="11" />
+                  <path d="M 526,386 L 526,274 L 564,274 C 585,274 598,286 598,303 C 598,320 585,331 564,331 L 526,331" stroke="#0d1422" stroke-width="16" />
+                  <path d="M 526,386 L 526,274 L 564,274 C 585,274 598,286 598,303 C 598,320 585,331 564,331 L 526,331" stroke="url(#heroGold)" stroke-width="11" />
+                  <path d="M 564,331 L 600,402 L 642,306" stroke="#0d1422" stroke-width="17" />
+                  <path d="M 564,331 L 600,402 L 642,306" stroke="url(#heroGold)" stroke-width="11" />
+                </g>
+
+                <text x="600" y="548" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-weight="700" font-size="68" letter-spacing="14" fill="url(#heroTextGold)">RB VERMA</text>
+                <text x="600" y="596" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="500" font-size="21" letter-spacing="6" fill="url(#heroSilver)">ESTD</text>
+                <polygon points="600,619 609,628 600,637 591,628" fill="url(#heroGold)" />
+                <line x1="365" y1="628" x2="582" y2="628" stroke="url(#heroGold)" stroke-width="2" opacity="0.7" />
+                <line x1="618" y1="628" x2="835" y2="628" stroke="url(#heroGold)" stroke-width="2" opacity="0.7" />
+                <text x="600" y="676" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="500" font-size="22" letter-spacing="7" fill="url(#heroSilver)">PROFESSIONAL SERVICES</text>
+              </svg>
+            </div>
+            <h3>RB VERMA'S</h3>
+            <p>Authenticity &bull; Craftsmanship &bull; Trust</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>🚚 Free Express Delivery</strong>
+          <span>On all orders above ₹999</span>
+        </div>
+        <div class="trust-item">
+          <strong>🛡️ 100% Original Products</strong>
+          <span>Certified RB Verma's Quality</span>
+        </div>
+        <div class="trust-item">
+          <strong>🔄 7-Day Easy Returns</strong>
+          <span>Hassle-free replacement guarantee</span>
+        </div>
+        <div class="trust-item">
+          <strong>💳 Secure Checkout</strong>
+          <span>UPI, Cards & Cash on Delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping Catalog -->
+    <section id="shop" class="shop-section container">
+      <div class="section-header" id="featured">
+        <h2>RB Verma's Exclusive Store</h2>
+        <p>Select your favorite category and add items directly to your shopping bag</p>
+      </div>
+
+      <div class="categories">
+        <button class="cat-btn active" onclick="setCategory('All', this)">All Products</button>
+        <button class="cat-btn" onclick="setCategory('Watches', this)">Luxury Watches</button>
+        <button class="cat-btn" onclick="setCategory('Fashion', this)">Designer Fashion</button>
+        <button class="cat-btn" onclick="setCategory('Accessories', this)">Accessories</button>
+        <button class="cat-btn" onclick="setCategory('Home Decor', this)">Royal Decor</button>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Products injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-brand">
+              <div class="footer-logo-circle">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="RB Verma's">
+                  <circle cx="100" cy="100" r="100" fill="#0d1422" />
+                  <circle cx="100" cy="100" r="90" fill="none" stroke="#d4af37" stroke-width="3.5" />
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+                  <g stroke-linecap="square" stroke-linejoin="miter" fill="none">
+                    <path d="M 86,126 L 86,52 L 111,52 C 127,52 136,62 136,75 C 136,86 128,94 114,97" stroke="#e2e8f0" stroke-width="9" />
+                    <path d="M 108,78 L 136,78 C 150,78 158,86 158,96 C 158,104 152,110 144,112 C 154,114 161,121 161,131 C 161,142 151,149 136,149 L 106,149" stroke="#d4af37" stroke-width="9" />
+                    <path d="M 50,149 L 50,73 L 76,73 C 90,73 99,81 99,92 C 99,103 90,111 76,111 L 50,111" stroke="#d4af37" stroke-width="9" />
+                    <path d="M 76,111 L 100,157 L 128,96" stroke="#f3e5ab" stroke-width="9" />
+                  </g>
+                </svg>
+              </div>
+              <span class="brand-name">RB VERMA'S</span>
+            </div>
+            <p>Your trusted destination for luxury lifestyle, fashion, and premium gifting.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#shop">Shop All</a></li>
+              <li><a href="#featured">New Arrivals</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Customer Support</h4>
+            <ul>
+              <li>Email: support@rbvermas.com</li>
+              <li>Phone: +91 98765 43210</li>
+              <li>Mon - Sat: 10:00 AM - 8:00 PM</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          &copy; 2026 <strong>RB Verma's</strong> Shopping Store. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Shopping Bag</h3>
+      <button class="close-cart" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your bag is currently empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total Amount:</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkoutOrder()">Place Order Now</button>
+    </div>
+  </aside>
+
+  <!-- Toast Message -->
+  <div id="toast">Added to bag!</div>
+
+  <script>
+    /* =========================================
+       1. 5-SECOND SPLASH ANIMATION TIMER
+       ========================================= */
+    let timeLeft = 5;
+    const countdownEl = document.getElementById('countdown-text');
+    const splashScreen = document.getElementById('splash-screen');
+    const mainSite = document.getElementById('main-site');
+    let splashCompleted = false;
+
+    function openHomePage() {
+      if (splashCompleted) return;
+      splashCompleted = true;
+      splashScreen.classList.add('hide');
+      document.body.classList.remove('lock-scroll');
+      mainSite.classList.add('visible');
+    }
+
+    const countdownInterval = setInterval(() => {
+      timeLeft--;
+      if (timeLeft > 0) {
+        countdownEl.textContent = timeLeft + 's';
+      } else {
+        countdownEl.textContent = '0s';
+        clearInterval(countdownInterval);
+        openHomePage();
+      }
+    }, 1000);
+
+    setTimeout(openHomePage, 5000);
+
+    /* =========================================
+       2. PRODUCT CATALOG & SHOPPING CART LOGIC
+       ========================================= */
+    const products = [
+      {
+        id: 1,
+        name: "RB Royal Chronograph Gold Watch",
+        category: "Watches",
+        price: 4999,
+        oldPrice: 6999,
+        badge: "Best Seller",
+        rating: "★★★★★ (4.9)",
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Velvet & Gold Tailored Blazer",
+        category: "Fashion",
+        price: 3899,
+        oldPrice: 5499,
+        badge: "New Arrival",
+        rating: "★★★★★ (4.8)",
+        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Signature Leather Executive Bag",
+        category: "Accessories",
+        price: 2799,
+        oldPrice: 3999,
+        badge: "Trending",
+        rating: "★★★★☆ (4.7)",
+        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Noir & Gold Marble Scented Candle Set",
+        category: "Home Decor",
+        price: 1299,
+        oldPrice: 1899,
+        badge: "Gift Pick",
+        rating: "★★★★★ (4.9)",
+        image: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Classic Aviator Gold-Frame Sunglasses",
+        category: "Accessories",
+        price: 1599,
+        oldPrice: 2499,
+        badge: "20% Off",
+        rating: "★★★★★ (4.8)",
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Midnight Silk Evening Gown",
+        category: "Fashion",
+        price: 4499,
+        oldPrice: 6200,
+        badge: "Luxury Edit",
+        rating: "★★★★★ (5.0)",
+        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "Minimalist Sapphirine Dress Watch",
+        category: "Watches",
+        price: 3499,
+        oldPrice: 4999,
+        badge: "Limited",
+        rating: "★★★★☆ (4.7)",
+        image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "Handcrafted Brass & Marble Vase",
+        category: "Home Decor",
+        price: 1999,
+        oldPrice: 2799,
+        badge: "Artisan",
+        rating: "★★★★★ (4.9)",
+        image: "https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let activeCategory = 'All';
+    let cart = [];
+
+    function renderProducts(list) {
+      const grid = document.getElementById('products-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted);">No matching products found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <article class="product-card">
+          <div class="product-img-box">
+            <span class="badge-tag">${item.badge}</span>
+            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">${item.category}</span>
+            <h3 class="product-title">${item.name}</h3>
+            <div class="product-rating">${item.rating}</div>
+            <div class="product-footer">
+              <div class="price-box">
+                <span class="price-current">₹${item.price.toLocaleString('en-IN')}</span>
+                <span class="price-old">₹${item.oldPrice.toLocaleString('en-IN')}</span>
+              </div>
+              <button class="add-btn" onclick="addToCart(${item.id})">+ Add</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setCategory(category, btn) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+      renderProducts(filtered);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`"${product.name}" added to RB Verma's bag!`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartItemsEl = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your bag is currently empty.</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-overlay').classList.toggle('open');
+      document.getElementById('cart-drawer').classList.toggle('open');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast("Please add items to your cart first!");
+        return;
+      }
+      alert("Thank you for shopping at RB Verma's! Your order has been placed successfully.");
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    // Initial render
+    renderProducts(products);
+  </script>
+</body>
+</html>
