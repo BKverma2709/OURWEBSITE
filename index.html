@@ -1073,6 +1073,309 @@
         display: none;
       }
     }
+
+    /* Marketplace-inspired storefront, using the existing RB Verma's palette. */
+    .top-bar {
+      background: var(--gold);
+      color: #090d16;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    header {
+      background: rgba(9, 13, 22, 0.97);
+    }
+
+    .navbar {
+      min-height: 5.2rem;
+      height: auto;
+      padding-top: 0.55rem;
+      padding-bottom: 0.55rem;
+    }
+
+    .nav-links {
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+    }
+
+    .nav-actions {
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      width: min(100%, 300px);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .cart-trigger {
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 3rem 0;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(212, 175, 55, 0.2), transparent 34%),
+        linear-gradient(115deg, #111827 0%, #090d16 68%);
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+    }
+
+    .hero-card {
+      border-radius: 12px;
+      padding: 0.8rem;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.38);
+    }
+
+    .trust-strip {
+      padding: 1rem 0;
+    }
+
+    .trust-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .trust-item {
+      padding: 0.55rem 0.35rem;
+    }
+
+    .shop-section {
+      padding-top: 3rem;
+    }
+
+    .section-header {
+      text-align: left;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 3vw, 2rem);
+    }
+
+    .categories {
+      justify-content: flex-start;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-btn {
+      border-radius: 7px;
+      padding: 0.62rem 1rem;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .catalog-toolbar strong {
+      color: var(--text-main);
+    }
+
+    .sort-control {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      white-space: nowrap;
+    }
+
+    .sort-control select {
+      padding: 0.55rem 0.7rem;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      border-radius: 10px;
+      background: #111827;
+      border-color: rgba(212, 175, 55, 0.16);
+    }
+
+    .product-img-box {
+      height: auto;
+      aspect-ratio: 1 / 0.88;
+      background: #0b111c;
+    }
+
+    .product-img-box img {
+      object-fit: cover;
+    }
+
+    .badge-tag {
+      background: var(--gold);
+      border: 0;
+      border-radius: 4px;
+      color: #090d16;
+      font-weight: 700;
+    }
+
+    .product-body {
+      padding: 1rem;
+    }
+
+    .product-cat {
+      font-size: 0.7rem;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      line-height: 1.45;
+      min-height: 2.8em;
+    }
+
+    .product-rating {
+      width: fit-content;
+      background: rgba(212, 175, 55, 0.12);
+      border-radius: 4px;
+      color: var(--gold-light);
+      padding: 0.2rem 0.4rem;
+      font-size: 0.76rem;
+    }
+
+    .price-current {
+      font-size: 1.05rem;
+    }
+
+    .add-btn {
+      border-radius: 6px;
+      padding: 0.55rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1050px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding: 0.25rem 0 0.5rem;
+      }
+
+      .nav-actions {
+        flex: 0 1 380px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-actions {
+        order: 2;
+        flex: 1 1 100%;
+        justify-content: stretch;
+      }
+
+      .search-box {
+        display: block;
+        flex: 1;
+        width: auto;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .brand-name {
+        font-size: 1.08rem;
+      }
+
+      .nav-logo-circle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .cart-trigger {
+        padding: 0.6rem 0.75rem;
+      }
+
+      .hero {
+        padding: 2.4rem 0;
+      }
+
+      .catalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .categories {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.8rem;
+      }
+
+      .cat-btn {
+        flex: 0 0 auto;
+      }
+
+      .products-grid {
+        gap: 0.65rem;
+      }
+
+      .product-body {
+        padding: 0.75rem;
+      }
+
+      .product-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .add-btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body class="lock-scroll">
@@ -1403,7 +1706,20 @@
         <button class="cat-btn" onclick="setCategory('Home Decor', this)">Royal Decor</button>
       </div>
 
-      <div class="products-grid" id="products-grid">
+      <div class="catalog-toolbar">
+        <p><strong id="product-count">8 products</strong> available</p>
+        <label class="sort-control" for="sort-products">
+          Sort by
+          <select id="sort-products" onchange="filterProducts()">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="products-grid" id="products-grid" aria-live="polite">
         <!-- Products injected via JavaScript -->
       </div>
     </section>
@@ -1514,94 +1830,33 @@
     /* =========================================
        2. PRODUCT CATALOG & SHOPPING CART LOGIC
        ========================================= */
-    const products = [
-      {
-        id: 1,
-        name: "RB Royal Chronograph Gold Watch",
-        category: "Watches",
-        price: 4999,
-        oldPrice: 6999,
-        badge: "Best Seller",
-        rating: "★★★★★ (4.9)",
-        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 2,
-        name: "Velvet & Gold Tailored Blazer",
-        category: "Fashion",
-        price: 3899,
-        oldPrice: 5499,
-        badge: "New Arrival",
-        rating: "★★★★★ (4.8)",
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 3,
-        name: "Signature Leather Executive Bag",
-        category: "Accessories",
-        price: 2799,
-        oldPrice: 3999,
-        badge: "Trending",
-        rating: "★★★★☆ (4.7)",
-        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 4,
-        name: "Noir & Gold Marble Scented Candle Set",
-        category: "Home Decor",
-        price: 1299,
-        oldPrice: 1899,
-        badge: "Gift Pick",
-        rating: "★★★★★ (4.9)",
-        image: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 5,
-        name: "Classic Aviator Gold-Frame Sunglasses",
-        category: "Accessories",
-        price: 1599,
-        oldPrice: 2499,
-        badge: "20% Off",
-        rating: "★★★★★ (4.8)",
-        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 6,
-        name: "Midnight Silk Evening Gown",
-        category: "Fashion",
-        price: 4499,
-        oldPrice: 6200,
-        badge: "Luxury Edit",
-        rating: "★★★★★ (5.0)",
-        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 7,
-        name: "Minimalist Sapphirine Dress Watch",
-        category: "Watches",
-        price: 3499,
-        oldPrice: 4999,
-        badge: "Limited",
-        rating: "★★★★☆ (4.7)",
-        image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 8,
-        name: "Handcrafted Brass & Marble Vase",
-        category: "Home Decor",
-        price: 1999,
-        oldPrice: 2799,
-        badge: "Artisan",
-        rating: "★★★★★ (4.9)",
-        image: "https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=600&q=80"
-      }
-    ];
-
+    let products = [];
     let activeCategory = 'All';
     let cart = [];
 
+    async function loadProducts() {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted);">Loading products...</p>`;
+      try {
+        const response = await fetch('/api/products');
+        if (!response.ok) throw new Error('The product catalog could not be loaded.');
+        const result = await response.json();
+        if (!result || !Array.isArray(result.products)) {
+          throw new Error('The product catalog response is invalid.');
+        }
+        products = result.products;
+        filterProducts();
+      } catch (error) {
+        console.error('Could not load the product catalog.', error);
+        document.getElementById('product-count').textContent = '0 products';
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted);">Unable to load products. Start the store server with <code>python store_server.py</code>, then refresh.</p>`;
+      }
+    }
+
     function renderProducts(list) {
       const grid = document.getElementById('products-grid');
+      const count = document.getElementById('product-count');
+      count.textContent = `${list.length} ${list.length === 1 ? 'product' : 'products'}`;
       if (list.length === 0) {
         grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted);">No matching products found.</p>`;
         return;
@@ -1638,18 +1893,30 @@
 
     function filterProducts() {
       const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const sortBy = document.getElementById('sort-products').value;
       const filtered = products.filter(p => {
         const matchCat = activeCategory === 'All' || p.category === activeCategory;
         const matchSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
         return matchCat && matchSearch;
       });
+      if (sortBy === 'price-low') filtered.sort((a, b) => a.price - b.price);
+      if (sortBy === 'price-high') filtered.sort((a, b) => b.price - a.price);
+      if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
       renderProducts(filtered);
     }
 
     function addToCart(id) {
       const product = products.find(p => p.id === id);
+      if (!product) {
+        showToast('This product is no longer available.');
+        return;
+      }
       const existing = cart.find(c => c.id === id);
       if (existing) {
+        if (existing.qty >= 99) {
+          showToast('Maximum quantity is 99 per product.');
+          return;
+        }
         existing.qty++;
       } else {
         cart.push({ ...product, qty: 1 });
@@ -1661,6 +1928,10 @@
     function changeQty(id, delta) {
       const item = cart.find(c => c.id === id);
       if (!item) return;
+      if (delta > 0 && item.qty >= 99) {
+        showToast('Maximum quantity is 99 per product.');
+        return;
+      }
       item.qty += delta;
       if (item.qty <= 0) {
         cart = cart.filter(c => c.id !== id);
@@ -1712,19 +1983,42 @@
       setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    function checkoutOrder() {
+    async function checkoutOrder() {
       if (cart.length === 0) {
         showToast("Please add items to your cart first!");
         return;
       }
-      alert("Thank you for shopping at RB Verma's! Your order has been placed successfully.");
-      cart = [];
-      updateCartUI();
-      toggleCart();
+      const checkoutButton = document.querySelector('.checkout-btn');
+      checkoutButton.disabled = true;
+      try {
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: cart.map(item => ({ productId: item.id, quantity: item.qty }))
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.error || 'The order could not be saved.');
+        }
+        alert(`Your order has been saved. Reference: ${result.orderRef}. Total: ₹${result.total.toLocaleString('en-IN')}. This demo does not process payments.`);
+        cart = [];
+        updateCartUI();
+        if (document.getElementById('cart-drawer').classList.contains('open')) {
+          toggleCart();
+        }
+      } catch (error) {
+        console.error('Could not submit the order.', error);
+        showToast(error instanceof TypeError
+          ? 'Could not connect to the store server. Please try again.'
+          : error.message);
+      } finally {
+        checkoutButton.disabled = false;
+      }
     }
 
-    // Initial render
-    renderProducts(products);
+    loadProducts();
   </script>
 </body>
 </html>
