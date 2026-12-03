@@ -97,6 +97,7 @@ PRODUCTS = (
     },
 )
 PRODUCTS_BY_ID = {product["id"]: product for product in PRODUCTS}
+COUPON_DISCOUNTS = {"RB10": 10}
 
 
 class OrderValidationError(ValueError):
@@ -112,20 +113,46 @@ def initialize_database(database_path=DATABASE_PATH):
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     order_ref TEXT NOT NULL UNIQUE,
                     items_json TEXT NOT NULL,
+                    subtotal INTEGER NOT NULL DEFAULT 0 CHECK (subtotal >= 0),
+                    discount INTEGER NOT NULL DEFAULT 0 CHECK (discount >= 0),
+                    coupon_code TEXT,
                     total INTEGER NOT NULL CHECK (total > 0),
                     created_at TEXT NOT NULL
                 )
                 """
             )
+            columns = {
+                row[1] for row in connection.execute("PRAGMA table_info(orders)")
+            }
+            if "subtotal" not in columns:
+                connection.execute(
+                    "ALTER TABLE orders ADD COLUMN subtotal INTEGER NOT NULL DEFAULT 0"
+                )
+            if "discount" not in columns:
+                connection.execute(
+                    "ALTER TABLE orders ADD COLUMN discount INTEGER NOT NULL DEFAULT 0"
+                )
+            if "coupon_code" not in columns:
+                connection.execute("ALTER TABLE orders ADD COLUMN coupon_code TEXT")
+            connection.execute("UPDATE orders SET subtotal = total WHERE subtotal = 0")
 
 
-def create_order(items, database_path=DATABASE_PATH):
+def create_order(items, database_path=DATABASE_PATH, coupon_code=None):
     if not isinstance(items, list) or not items or len(items) > 50:
         raise OrderValidationError("Add between 1 and 50 different products to your order.")
 
+    if coupon_code is None or coupon_code == "":
+        normalized_coupon = None
+    elif isinstance(coupon_code, str):
+        normalized_coupon = coupon_code.strip().upper()
+        if normalized_coupon not in COUPON_DISCOUNTS:
+            raise OrderValidationError("This coupon code is not valid.")
+    else:
+        raise OrderValidationError("Coupon code must be text.")
+
     order_lines = []
     seen_product_ids = set()
-    total = 0
+    subtotal = 0
 
     for item in items:
         if not isinstance(item, dict):
@@ -147,7 +174,7 @@ def create_order(items, database_path=DATABASE_PATH):
         seen_product_ids.add(product_id)
         product = PRODUCTS_BY_ID[product_id]
         line_total = product["price"] * quantity
-        total += line_total
+        subtotal += line_total
         order_lines.append(
             {
                 "productId": product_id,
@@ -158,19 +185,41 @@ def create_order(items, database_path=DATABASE_PATH):
             }
         )
 
+    discount = 0
+    if normalized_coupon:
+        discount = subtotal * COUPON_DISCOUNTS[normalized_coupon] // 100
+    total = subtotal - discount
+
     order_ref = secrets.token_hex(6).upper()
     created_at = datetime.now(timezone.utc).isoformat()
     with closing(sqlite3.connect(database_path)) as connection:
         with connection:
             connection.execute(
                 """
-                INSERT INTO orders (order_ref, items_json, total, created_at)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO orders (
+                    order_ref, items_json, subtotal, discount, coupon_code, total, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
-                (order_ref, json.dumps(order_lines), total, created_at),
+                (
+                    order_ref,
+                    json.dumps(order_lines),
+                    subtotal,
+                    discount,
+                    normalized_coupon,
+                    total,
+                    created_at,
+                ),
             )
 
-    return {"orderRef": order_ref, "total": total, "createdAt": created_at}
+    return {
+        "orderRef": order_ref,
+        "subtotal": subtotal,
+        "discount": discount,
+        "couponCode": normalized_coupon,
+        "total": total,
+        "createdAt": created_at,
+    }
 
 
 class StoreRequestHandler(BaseHTTPRequestHandler):
@@ -220,7 +269,11 @@ class StoreRequestHandler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(content_length))
             if not isinstance(payload, dict):
                 raise OrderValidationError("Order details must be a JSON object.")
-            result = create_order(payload.get("items"), DATABASE_PATH)
+            result = create_order(
+                payload.get("items"),
+                DATABASE_PATH,
+                payload.get("couponCode"),
+            )
         except (json.JSONDecodeError, UnicodeDecodeError):
             self.send_json(400, {"error": "Order details must contain valid JSON."})
             return

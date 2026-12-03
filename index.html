@@ -45,7 +45,7 @@
     }
 
     /* =========================================
-       COMPACT & LUXURY 15-SECOND LOGO ANIMATION
+       COMPACT & LUXURY 5-SECOND LOGO ANIMATION
        ========================================= */
     #splash-screen {
       position: fixed;
@@ -244,7 +244,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
       box-shadow: 0 0 10px var(--gold);
-      animation: fillProgress 15s linear forwards;
+      animation: fillProgress 5s linear forwards;
     }
 
     .progress-meta {
@@ -957,6 +957,74 @@
       margin-bottom: 1rem;
     }
 
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .cart-discount-row {
+      color: #86efac;
+    }
+
+    .cart-discount-row[hidden] {
+      display: none;
+    }
+
+    .coupon-entry {
+      margin: 0.9rem 0 1rem;
+    }
+
+    .coupon-entry label {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .coupon-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .coupon-controls input {
+      min-width: 0;
+      flex: 1;
+      padding: 0.6rem 0.7rem;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font: inherit;
+      text-transform: uppercase;
+    }
+
+    .coupon-controls input:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    .coupon-btn {
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--gold-light);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .coupon-feedback {
+      min-height: 1.1em;
+      margin-top: 0.35rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
     .checkout-btn {
       width: 100%;
       padding: 0.85rem;
@@ -967,6 +1035,11 @@
       font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
+    }
+
+    .checkout-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
     }
 
     /* Toast Notification */
@@ -1381,7 +1454,7 @@
 <body class="lock-scroll">
 
   <!-- =================================================
-       15-SECOND COMPACT BRAND LOGO OPENING ANIMATION
+       5-SECOND COMPACT BRAND LOGO OPENING ANIMATION
        ================================================= -->
   <div id="splash-screen">
     <div class="ambient-glow"></div>
@@ -1483,7 +1556,7 @@
       </div>
       <div class="progress-meta">
         <span>PREPARING STORE...</span>
-        <span id="countdown-text">15s</span>
+        <span id="countdown-text">5s</span>
       </div>
     </div>
 
@@ -1491,11 +1564,11 @@
   </div>
 
   <!-- =================================================
-       MAIN SHOPPING WEBSITE (OPENS AFTER 15 SECONDS)
+       MAIN SHOPPING WEBSITE (OPENS AFTER 5 SECONDS)
        ================================================= -->
   <div id="main-site">
     <div class="top-bar">
-      ✨ Grand Launch Offer at <strong>RB Verma's</strong> — Use Code <strong>RB10</strong> for Extra 10% Off + Free Express Shipping!
+      ✨ Grand Launch Offer at <strong>RB Verma's</strong> — Use Code <strong>RB10</strong> for Extra 10% Off!
     </div>
 
     <!-- Navigation Bar (Top-Left Circular Brand Logo) -->
@@ -1685,8 +1758,8 @@
           <span>Hassle-free replacement guarantee</span>
         </div>
         <div class="trust-item">
-          <strong>💳 Secure Checkout</strong>
-          <span>UPI, Cards & Cash on Delivery</span>
+          <strong>🧾 Demo Checkout</strong>
+          <span>Order saved; no payment is collected</span>
         </div>
       </div>
     </div>
@@ -1785,11 +1858,27 @@
       <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your bag is currently empty.</p>
     </div>
     <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="coupon-entry">
+        <label for="coupon-input">Promo code</label>
+        <div class="coupon-controls">
+          <input id="coupon-input" type="text" autocomplete="off" placeholder="Enter code" maxlength="24" />
+          <button class="coupon-btn" type="button" onclick="applyCoupon()">Apply</button>
+        </div>
+        <p class="coupon-feedback" id="coupon-feedback" aria-live="polite"></p>
+      </div>
+      <div class="cart-summary-row cart-discount-row" id="cart-discount-row" hidden>
+        <span>Discount:</span>
+        <span id="cart-discount">−₹0</span>
+      </div>
       <div class="cart-total-row">
         <span>Total Amount:</span>
         <span id="cart-total">₹0</span>
       </div>
-      <button class="checkout-btn" onclick="checkoutOrder()">Place Order Now</button>
+      <button class="checkout-btn" onclick="checkoutOrder()" disabled>Place Order Now</button>
     </div>
   </aside>
 
@@ -1833,6 +1922,17 @@
     let products = [];
     let activeCategory = 'All';
     let cart = [];
+    let appliedCoupon = null;
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
 
     async function loadProducts() {
       const grid = document.getElementById('products-grid');
@@ -1845,6 +1945,7 @@
           throw new Error('The product catalog response is invalid.');
         }
         products = result.products;
+        restoreCart();
         filterProducts();
       } catch (error) {
         console.error('Could not load the product catalog.', error);
@@ -1865,13 +1966,13 @@
       grid.innerHTML = list.map(item => `
         <article class="product-card">
           <div class="product-img-box">
-            <span class="badge-tag">${item.badge}</span>
-            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+            <span class="badge-tag">${escapeHTML(item.badge)}</span>
+            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" />
           </div>
           <div class="product-body">
-            <span class="product-cat">${item.category}</span>
-            <h3 class="product-title">${item.name}</h3>
-            <div class="product-rating">${item.rating}</div>
+            <span class="product-cat">${escapeHTML(item.category)}</span>
+            <h3 class="product-title">${escapeHTML(item.name)}</h3>
+            <div class="product-rating">${escapeHTML(item.rating)}</div>
             <div class="product-footer">
               <div class="price-box">
                 <span class="price-current">₹${item.price.toLocaleString('en-IN')}</span>
@@ -1925,6 +2026,88 @@
       showToast(`"${product.name}" added to RB Verma's bag!`);
     }
 
+    function persistCart() {
+      try {
+        localStorage.setItem('rbvermas-cart', JSON.stringify(
+          {
+            items: cart.map(item => ({ id: item.id, qty: item.qty })),
+            couponCode: appliedCoupon
+          }
+        ));
+      } catch (error) {
+        console.error('Could not save the shopping bag.', error);
+        showToast('Your bag could not be saved on this device.');
+      }
+    }
+
+    function restoreCart() {
+      try {
+        const storedCart = localStorage.getItem('rbvermas-cart');
+        if (!storedCart) return;
+
+        const savedCart = JSON.parse(storedCart);
+        const savedItems = Array.isArray(savedCart)
+          ? savedCart
+          : savedCart && savedCart.items;
+        if (!Array.isArray(savedItems)) {
+          throw new Error('Saved cart data is not a list.');
+        }
+
+        if (savedCart && !Array.isArray(savedCart) && savedCart.couponCode === 'RB10') {
+          appliedCoupon = 'RB10';
+          document.getElementById('coupon-input').value = appliedCoupon;
+          document.getElementById('coupon-input').disabled = true;
+          document.querySelector('.coupon-btn').textContent = 'Remove';
+          document.getElementById('coupon-feedback').textContent = 'RB10 applied — 10% off your order.';
+        }
+
+        const restored = new Map();
+        savedItems.forEach(savedItem => {
+          if (!savedItem || !Number.isInteger(savedItem.id) ||
+              !Number.isInteger(savedItem.qty) || savedItem.qty < 1 || savedItem.qty > 99) {
+            return;
+          }
+          const product = products.find(item => item.id === savedItem.id);
+          if (!product) return;
+          const quantity = Math.min(99, (restored.get(savedItem.id)?.qty || 0) + savedItem.qty);
+          restored.set(savedItem.id, { ...product, qty: quantity });
+        });
+        cart = Array.from(restored.values());
+        updateCartUI();
+      } catch (error) {
+        console.error('Could not restore the saved shopping bag.', error);
+        showToast('The saved bag could not be restored.');
+      }
+    }
+
+    function applyCoupon() {
+      const input = document.getElementById('coupon-input');
+      const feedback = document.getElementById('coupon-feedback');
+      const couponButton = document.querySelector('.coupon-btn');
+
+      if (appliedCoupon) {
+        appliedCoupon = null;
+        input.disabled = false;
+        input.value = '';
+        couponButton.textContent = 'Apply';
+        feedback.textContent = 'Coupon removed.';
+        updateCartUI();
+        return;
+      }
+
+      const code = input.value.trim().toUpperCase();
+      if (code !== 'RB10') {
+        feedback.textContent = code ? 'That promo code is not valid.' : 'Enter a promo code first.';
+        return;
+      }
+      appliedCoupon = code;
+      input.value = code;
+      input.disabled = true;
+      couponButton.textContent = 'Remove';
+      feedback.textContent = 'RB10 applied — 10% off your order.';
+      updateCartUI();
+    }
+
     function changeQty(id, delta) {
       const item = cart.find(c => c.id === id);
       if (!item) return;
@@ -1942,13 +2125,24 @@
     function updateCartUI() {
       const cartItemsEl = document.getElementById('cart-items');
       const countEl = document.getElementById('cart-count');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const discountRowEl = document.getElementById('cart-discount-row');
+      const discountEl = document.getElementById('cart-discount');
       const totalEl = document.getElementById('cart-total');
+      const checkoutButton = document.querySelector('.checkout-btn');
 
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = appliedCoupon ? Math.floor(subtotal * 10 / 100) : 0;
+      const total = subtotal - discount;
 
       countEl.textContent = totalQty;
-      totalEl.textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+      subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      discountEl.textContent = `−₹${discount.toLocaleString('en-IN')}`;
+      discountRowEl.hidden = discount === 0;
+      totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+      checkoutButton.disabled = cart.length === 0;
+      persistCart();
 
       if (cart.length === 0) {
         cartItemsEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your bag is currently empty.</p>`;
@@ -1957,9 +2151,9 @@
 
       cartItemsEl.innerHTML = cart.map(item => `
         <div class="cart-item">
-          <img src="${item.image}" alt="${item.name}" />
+          <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" />
           <div class="cart-item-info">
-            <h4>${item.name}</h4>
+            <h4>${escapeHTML(item.name)}</h4>
             <span>₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
           </div>
           <div class="qty-controls">
@@ -1984,7 +2178,7 @@
     }
 
     async function checkoutOrder() {
-      if (cart.length === 0) {
+      if (cart.length === 0 || document.querySelector('.checkout-btn').disabled) {
         showToast("Please add items to your cart first!");
         return;
       }
@@ -1995,15 +2189,21 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            items: cart.map(item => ({ productId: item.id, quantity: item.qty }))
+            items: cart.map(item => ({ productId: item.id, quantity: item.qty })),
+            couponCode: appliedCoupon
           })
         });
         const result = await response.json();
         if (!response.ok) {
           throw new Error(result.error || 'The order could not be saved.');
         }
-        alert(`Your order has been saved. Reference: ${result.orderRef}. Total: ₹${result.total.toLocaleString('en-IN')}. This demo does not process payments.`);
+        alert(`Your order has been saved. Reference: ${result.orderRef}. Subtotal: ₹${result.subtotal.toLocaleString('en-IN')}. Discount: ₹${result.discount.toLocaleString('en-IN')}. Total: ₹${result.total.toLocaleString('en-IN')}. This demo does not process payments.`);
         cart = [];
+        appliedCoupon = null;
+        document.getElementById('coupon-input').value = '';
+        document.getElementById('coupon-input').disabled = false;
+        document.querySelector('.coupon-btn').textContent = 'Apply';
+        document.getElementById('coupon-feedback').textContent = '';
         updateCartUI();
         if (document.getElementById('cart-drawer').classList.contains('open')) {
           toggleCart();
@@ -2014,7 +2214,7 @@
           ? 'Could not connect to the store server. Please try again.'
           : error.message);
       } finally {
-        checkoutButton.disabled = false;
+        checkoutButton.disabled = cart.length === 0;
       }
     }
 
